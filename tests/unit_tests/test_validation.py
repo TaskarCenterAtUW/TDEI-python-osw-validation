@@ -109,7 +109,7 @@ class TestValidation(unittest.TestCase):
     def test_validate_invalid_file_with_errors(self, mock_download_file, mock_clean_up):
         """Test the validate method for a invalid file."""
         mock_download_file.return_value = f'{SAVED_FILE_PATH}/{FAILURE_FILE_NAME}'
-        error_in_file = 'wa.microsoft.graph.edges.OSW.geojson'
+        error_in_file = 'wa.microsoft.graph.edges.geojson'
         expected_errors = [
             {
                 'feature_index': 3,
