@@ -23,6 +23,11 @@ class OSWValidator:
     _settings = Settings()
 
     def __init__(self):
+        # Keep Service Bus receiver and lock renewal in the parent process while
+        # long-running sanitization work runs in a Linux forked child process.
+        os.environ["TOPIC_CALLBACK_EXECUTION_MODE"] = "process"
+        os.environ["TOPIC_CALLBACK_PROCESS_START_METHOD"] = "fork"
+        os.environ["TOPIC_CALLBACK_PROCESS_FALLBACK_MODE"] = "error"
         self.core = Core()
 
         ## Print the core version
